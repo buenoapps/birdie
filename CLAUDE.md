@@ -4,7 +4,7 @@ Notes for AI assistants working in this repo. Read this first.
 
 ## What this app is
 
-Birdie is a local-first birthday tracker built with **Expo SDK 54 / React Native 0.81 / React 19**. It tracks family members and friends, links friends to one or more family members, and fires hourly local notifications (08:00–21:00) on each birthday until the user marks the message as sent.
+Birdie is a local-first birthday tracker built with **Expo SDK 58 / React Native 0.88 / React 19.3**. It tracks family members and friends, links friends to one or more family members, and fires hourly local notifications (08:00–21:00) on each birthday until the user marks the message as sent.
 
 Everything is on-device — SQLite for persistence, `expo-notifications` for local reminders. No backend.
 
@@ -75,7 +75,7 @@ When the test asserts an English string (e.g. `dates.test.ts` checking `formatRe
 
 ## Common gotchas
 
-- `expo install` will not work in environments without network access to the React Native Directory. Fall back to `npm install <pkg>@~<version-aligned-with-SDK-54>` and check the SDK version compatibility manually.
+- `expo install` will not work in environments without network access to the React Native Directory. Fall back to `npm install <pkg>@~<version-aligned-with-SDK-58>` and check the SDK version compatibility manually.
 - Don't import a translation file as `it` — it shadows Jest's global `it`. Use `itLocale` (see existing pattern in `__tests__/i18n.test.ts`).
 - The web bundle (`expo export --platform web`) currently fails because `expo-sqlite` ships a `.wasm` worker and there is no `metro.config.js` adding `wasm` to `assetExts`. Use `--platform ios` for verifying bundles in CI. Adding the metro config to fix web is a known follow-up.
 - `app.json` is committed and currently ships `bundleIdentifier`, `package`, EAS `projectId`, and the `owner: buenoapps` field. Don't strip these.

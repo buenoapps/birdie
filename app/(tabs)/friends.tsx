@@ -1,6 +1,6 @@
 import { useRouter, useScrollToTop } from 'expo-router';
 import { useRef } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -17,7 +17,7 @@ export default function FriendsTab() {
   const scheme = useColorScheme() ?? 'light';
   const colors = Colors[scheme];
   const { friends, family } = useBirdieData();
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   useScrollToTop(scrollRef);
 
   const memberById = new Map(family.map((m) => [m.id, m]));

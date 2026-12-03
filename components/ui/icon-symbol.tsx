@@ -3,7 +3,7 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { SymbolWeight } from 'expo-symbols';
 import { ComponentProps } from 'react';
-import { OpaqueColorValue, type StyleProp, type TextStyle } from 'react-native';
+import { type ColorValue, type StyleProp, type TextStyle } from 'react-native';
 
 type MaterialIconName = ComponentProps<typeof MaterialIcons>['name'];
 type IconMapping = Record<string, MaterialIconName>;
@@ -41,9 +41,13 @@ export function IconSymbol({
 }: {
   name: IconSymbolName;
   size?: number;
-  color: string | OpaqueColorValue;
+  color: ColorValue;
   style?: StyleProp<TextStyle>;
   weight?: SymbolWeight;
 }) {
-  return <MaterialIcons color={color} size={size} name={MAPPING[name]} style={style} />;
+  // RN 0.88 widened ColorValue to include numbers (processed colors) and null;
+  // @expo/vector-icons still types `color` narrowly but forwards it to a Text
+  // style, which accepts any ColorValue at runtime.
+  const iconColor = (color ?? undefined) as ComponentProps<typeof MaterialIcons>['color'];
+  return <MaterialIcons color={iconColor} size={size} name={MAPPING[name]} style={style} />;
 }

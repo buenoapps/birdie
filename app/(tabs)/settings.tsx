@@ -3,7 +3,7 @@ import { File, Paths } from 'expo-file-system';
 import { useRouter, useScrollToTop } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Birdie } from '@/components/mascot/Birdie';
@@ -26,7 +26,7 @@ export default function SettingsTab() {
   const colors = Colors[scheme];
   const { family, friends, refresh } = useBirdieData();
   const [granted, setGranted] = useState<boolean | null>(null);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   useScrollToTop(scrollRef);
 
   useEffect(() => {
