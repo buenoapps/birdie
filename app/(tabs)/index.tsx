@@ -1,6 +1,6 @@
 import { useRouter, useScrollToTop } from 'expo-router';
 import { useMemo, useRef } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BirthdayCard } from '@/components/birthday/BirthdayCard';
@@ -31,7 +31,7 @@ export default function UpcomingScreen() {
   const scheme = useColorScheme() ?? 'light';
   const colors = Colors[scheme];
   const { upcoming, ready } = useBirdieData();
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   useScrollToTop(scrollRef);
 
   const sections = useMemo(() => groupByBucket(upcoming), [upcoming]);

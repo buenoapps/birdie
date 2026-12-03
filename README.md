@@ -21,7 +21,7 @@ Add your family, link their friends, and Birdie pings you every full hour from 0
 
 ## Tech stack
 
-- [Expo SDK 54](https://docs.expo.dev) / React Native 0.81 / React 19
+- [Expo SDK 58](https://docs.expo.dev) / React Native 0.88 / React 19.3
 - [`expo-router`](https://docs.expo.dev/router/introduction/) (file-based routing, tabs + modal stack)
 - [`expo-sqlite`](https://docs.expo.dev/versions/latest/sdk/sqlite/) for persistence
 - [`expo-notifications`](https://docs.expo.dev/versions/latest/sdk/notifications/) for local reminders
